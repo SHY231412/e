@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPT208 Group B2-1 | Student Development Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .header .group-id {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #eef2f7;
+        }
+        
+        .project-card {
+            background: #f8faff;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+            border: 1px solid #eef2f7;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(42, 82, 152, 0.15);
+        }
+        
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(42,82,152,0.3);
+        }
+        
+        .member-name {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+        
+        .member-id {
+            color: #2a5298;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-family: monospace;
+            background: #eef2f7;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        .member-role {
+            background: #eef2f7;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .member-bio {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .persona-section {
+            margin-top: 30px;
+        }
+        
+        .persona-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .persona-card {
+            background: #f8faff;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .persona-name {
+            font-size: 1.5em;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+        
+        .persona-title {
+            color: #2a5298;
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+        
+        .persona-detail {
+            margin: 10px 0;
+            color: #555;
+        }
+        
+        .persona-detail strong {
+            color: #1e3c72;
+            width: 70px;
+            display: inline-block;
+        }
+        
+        .persona-quote {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            font-style: italic;
+            color: #1e3c72;
+            border-left: 3px solid #2a5298;
+        }
+        
+        .footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            background: #2a5298;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin: 0 3px;
+            display: inline-block;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧑‍🎓 XJTLU Student Development</h1>
+            <div class="subtitle">CPT208 Human-Centric Computing · Group B2-1</div>
+            <div class="group-id">Topic B2: XJTLU Student Development</div>
+        </div>
+        
+        <div class="content">
+            <!-- 项目简介 -->
+            <div class="section">
+                <h2 class="section-title">🎯 About Our Project</h2>
+                <div class="project-card">
+                    <p style="margin-bottom: 15px; font-size: 1.1em;">Our project focuses on <strong>XJTLU student development</strong>, aiming to design a human-centered digital solution that supports students' academic progression and personal growth.</p>
+                    <p>We want to create an engaging, gamified platform that helps students track their development goals, connect with advisors, and access resources for higher education preparation, all while making the process fun and motivating.</p>
+                </div>
+            </div>
+            
+            <!-- 小组成员 -->
+            <div class="section">
+                <h2 class="section-title">👥 Group Members</h2>
+                <div class="team-grid">
+                    <!-- 成员1 - 组长/设计师 -->
+                    <div class="member-card">
+                        <div class="member-avatar">A</div>
+                        <div class="member-name">张明</div>
+                        <div class="member-id">2024123456</div>
+                        <div class="member-role">🎨 组长 · UI/UX设计</div>
+                        <div class="member-bio">负责项目管理、用户界面设计和原型制作。擅长Figma和用户研究。</div>
+                    </div>
+                    
+                    <!-- 成员2 - 前端开发 -->
+                    <div class="member-card">
+                        <div class="member-avatar">B</div>
+                        <div class="member-name">李华</div>
+                        <div class="member-id">2024123457</div>
+                        <div class="member-role">💻 前端开发</div>
+                        <div class="member-bio">负责网页开发和交互实现。熟悉HTML/CSS/JavaScript，关注用户体验。</div>
+                    </div>
+                    
+                    <!-- 成员3 - 用户研究员 -->
+                    <div class="member-card">
+                        <div class="member-avatar">C</div>
+                        <div class="member-name">王芳</div>
+                        <div class="member-id">2024123458</div>
+                        <div class="member-role">📊 用户研究</div>
+                        <div class="member-bio">负责用户访谈、需求分析和可用性测试。擅长挖掘用户真实需求。</div>
+                    </div>
+                    
+                    <!-- 成员4 - 后端/内容 -->
+                    <div class="member-card">
+                        <div class="member-avatar">D</div>
+                        <div class="member-name">赵雷</div>
+                        <div class="member-id">2024123459</div>
+                        <div class="member-role">🔧 后端开发 · 内容管理</div>
+                        <div class="member-bio">负责系统架构、数据处理和内容撰写。关注技术可行性和教育理论。</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 用户画像 (Personas) - 第2周作业 -->
+            <div class="section">
+                <h2 class="section-title">👤 User Personas</h2>
+                <div class="persona-grid">
+                    <!-- Persona 1: 学生用户 -->
+                    <div class="persona-card">
+                        <div class="persona-name">🎓 陈小西</div>
+                        <div class="persona-title">大二学生 · 19岁 · 信息管理与信息系统</div>
+                        <div class="persona-detail"><strong>背景：</strong>刚进入专业学习，对未来发展方向感到迷茫，想了解升学路径但不知从何入手</div>
+                        <div class="persona-detail"><strong>目标：</strong>明确自己的发展方向，找到适合的硕士项目，提升GPA和背景</div>
+                        <div class="persona-detail"><strong>痛点：</strong>信息分散、不知道找谁咨询、缺乏动力和规划</div>
+                        <div class="persona-quote">"要是有一个平台能帮我规划大学四年，告诉我每个阶段该做什么就好了！"</div>
+                    </div>
+                    
+                    <!-- Persona 2: 发展顾问 -->
+                    <div class="persona-card">
+                        <div class="persona-name">👩‍🏫 周晓程</div>
+                        <div class="persona-title">学生发展顾问 · 35岁 · 学生事务处</div>
+                        <div class="persona-detail"><strong>背景：</strong>负责学生学业发展和升学指导，每年要服务数百名学生，时间和精力有限</div>
+                        <div class="persona-detail"><strong>目标：</strong>更高效地服务更多学生，提供个性化的指导，追踪学生发展进度</div>
+                        <div class="persona-detail"><strong>痛点：</strong>重复性工作多、难以追踪学生进展、缺乏工具支持</div>
+                        <div class="persona-quote">"希望能有一个有趣的游戏机制，让学生主动参与发展计划，我就能把精力放在真正需要帮助的学生身上。"</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #666;"><small>🤖 Personas generated with AI assistance (10-80-10 rule), accessed 2026-03-15.</small></p>
+            </div>
+            
+            <!-- 项目信息 -->
+            <div class="section">
+                <h2 class="section-title">📋 Project Details</h2>
+                <div style="background: #f0f4fa; padding: 20px; border-radius: 10px;">
+                    <p><span class="badge">Topic</span> <strong>B2 - XJTLU Student Development</strong></p>
+                    <p><span class="badge">Stakeholders</span> XJTLU students & Development advisors (周晓程, 学生事务处)</p>
+                    <p><span class="badge">Technologies</span> Mobile/PC Web App · GenAI · Gamification</p>
+                    <p><span class="badge">Group ID</span> B2-1</p>
+                    <p><span class="badge">Last Updated</span> 2026-03-15</p>
+                </div>
+            </div>
+            
+            <!-- 资源链接 -->
+            <div class="section">
+                <h2 class="section-title">🔗 Resources</h2>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <a href="#" style="background: #1e3c72; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none;">📂 GitHub Repo</a>
+                    <a href="#" style="background: #1e3c72; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none;">🎨 Figma Prototype</a>
+                    <a href="#" style="background: #1e3c72; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none;">📊 Research Data</a>
+                    <a href="#" style="background: #1e3c72; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none;">📋 Project Board</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>CPT208 Human-Centric Computing · Group B2-1 · Xi'an Jiaotong-Liverpool University</p>
+            <p style="margin-top: 10px; opacity: 0.8;">GitHub: cheese-block · Topic: Student Development with Gamification</p>
+        </div>
+    </div>
+</body>
+</html>
